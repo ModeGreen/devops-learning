@@ -11,10 +11,12 @@
 #     сертификату осталось 3, 7, 14 дней… Сертификаты для них проверка выпускает сама,
 #     настоящим openssl, во временной папке. Все остальные команды openssl (x509 и др.) —
 #     настоящие;
-#   - по-настоящему: настоящие curl и openssl, сайты api.telegram.org и *.badssl.com.
+#   - по-настоящему: настоящие curl и openssl, сайты api.telegram.org и
+#     expired.x1.test-certs.letsencrypt.org (тестовый сайт Let's Encrypt с просроченным сертификатом).
 #   Твои файлы проверка не меняет.
 
 cd "$(dirname "$0")" || exit 1
+EXPIRED_SITE=expired.x1.test-certs.letsencrypt.org
 STEP="${1:-all}"
 PASS=0
 FAIL=0
@@ -512,12 +514,12 @@ if run_step 2; then
         SCRIPT=./cert_check.sh
 
         # По-настоящему
-        live_curl expired.badssl.com
+        live_curl "$EXPIRED_SITE"
         if [ "$LIVE_CODE" -eq 60 ]; then
-            run_real expired.badssl.com
-            expect "по-настоящему: expired.badssl.com" "CRITICAL: expired.badssl.com certificate is not trusted: $LIVE_REASON" 2
+            run_real "$EXPIRED_SITE"
+            expect "по-настоящему: $EXPIRED_SITE" "CRITICAL: $EXPIRED_SITE certificate is not trusted: $LIVE_REASON" 2
         else
-            note "expired.badssl.com сейчас отвечает не так, как ждём (код curl $LIVE_CODE, а не 60) — этот запуск пропускаю. Если повторяется — напиши мне"
+            note "$EXPIRED_SITE сейчас отвечает не так, как ждём (код curl $LIVE_CODE, а не 60) — этот запуск пропускаю. Если повторяется — напиши мне"
         fi
         if [ "$FORM" == "2" ]; then
             live_curl api.telegram.org
@@ -611,12 +613,12 @@ if run_step 3; then
         else
             bad "сейчас не удаётся подключиться к https://api.telegram.org — проверь интернет и запусти проверку ещё раз"
         fi
-        live_curl self-signed.badssl.com
+        live_curl "$EXPIRED_SITE"
         if [ "$LIVE_CODE" -eq 60 ]; then
-            run_real self-signed.badssl.com
-            expect "по-настоящему: self-signed.badssl.com" "CRITICAL: self-signed.badssl.com certificate is not trusted: $LIVE_REASON" 2
+            run_real "$EXPIRED_SITE"
+            expect "по-настоящему: $EXPIRED_SITE — по-прежнему CRITICAL от curl" "CRITICAL: $EXPIRED_SITE certificate is not trusted: $LIVE_REASON" 2
         else
-            note "self-signed.badssl.com сейчас отвечает не так, как ждём (код curl $LIVE_CODE, а не 60) — этот запуск пропускаю. Если повторяется — напиши мне"
+            note "$EXPIRED_SITE сейчас отвечает не так, как ждём (код curl $LIVE_CODE, а не 60) — этот запуск пропускаю. Если повторяется — напиши мне"
         fi
     fi
 fi
