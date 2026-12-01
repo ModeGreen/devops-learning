@@ -1,0 +1,4 @@
+tls: TLSv1.3
+issuer: C=US; O=GoDaddy.com; CN=GoDaddy TLS Intermediate CA DV - R1v1
+expires: May 29 15:19:27 2027 GMT
+name: api.telegram.org
