@@ -44,6 +44,12 @@ Every exercise, script and small project from my learning lives here, committed 
 | `day28/` | DNS on a home Ubuntu Server: how a name becomes an address (`/etc/hosts`, `systemd-resolved` and `resolvectl`, Tailscale MagicDNS and split DNS), `A` and `CNAME` records, TTL and caching, reading `dig` output; `dns_check.sh` asks several public resolvers whether a name points to the expected address — the check to run after changing a DNS record (task 44) |
 | `day29/` | HTTPS and TLS: what TLS protects, certificates and the chain of trust, the three checks a client makes (chain, name, date), SNI; reading `curl -v` output; `cert_check.sh` tells whether a site's certificate can be trusted and, if not, why: expired, self-signed or issued for another name (task 46) |
 
+## roadmap.sh projects
+
+| Folder | Project |
+|---|---|
+| `projects/ssh-remote-server-setup/` | [SSH Remote Server Setup](https://roadmap.sh/projects/ssh-remote-server-setup): a VPS with two SSH key pairs, a host alias, `fail2ban`, a regular `sudo` user, root and password login turned off |
+
 ## Highlights
 
 ### `day2/disk_v2.py` — disk usage checker
